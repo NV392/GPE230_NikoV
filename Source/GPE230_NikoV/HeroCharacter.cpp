@@ -37,6 +37,8 @@ void AHeroCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCompo
     PlayerInputComponent->BindAxis(FName("LookUp"), this, &AHeroCharacter::LookUp);
     //Binds stun action mapping
     PlayerInputComponent->BindAction(FName("Stun"), IE_Pressed, this, &AHeroCharacter::Stun);
+    //Binds jump action mapping
+    PlayerInputComponent->BindAction(FName("Jump"), IE_Pressed, this, &ACharacter::Jump);
 }
 
 void AHeroCharacter::MoveForward(float Value)
