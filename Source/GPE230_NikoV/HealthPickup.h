@@ -8,6 +8,10 @@ class GPE230_NIKOV_API AHealthPickup : public APickup
 {
     GENERATED_BODY()
 
+public:
+    //Pickup constructor
+    AHealthPickup();
+
 protected:
     //Override for this pickup so that it can heal
     virtual void ApplyPickup(AHeroCharacter* Hero) override;

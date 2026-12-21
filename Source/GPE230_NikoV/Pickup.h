@@ -5,6 +5,7 @@
 
 class USphereComponent;
 class UStaticMeshComponent;
+class USoundBase;
 class AHeroCharacter;
 
 UCLASS(Abstract)
@@ -21,6 +22,12 @@ protected:
     virtual void BeginPlay() override;
     //Sets up the pickup's ability to be picked up
     virtual void ApplyPickup(AHeroCharacter* Hero) PURE_VIRTUAL(APickup::ApplyPickup, );
+    //The pickup's color
+    UPROPERTY(EditDefaultsOnly, Category = "Pickup")
+    FLinearColor PickupColor = FLinearColor::White;
+    //Pickup sound
+    UPROPERTY(EditDefaultsOnly, Category = "Pickup")
+    TObjectPtr<USoundBase> PickupSound;
 
 private:
     //Triggered when the pickup detects overlapping
